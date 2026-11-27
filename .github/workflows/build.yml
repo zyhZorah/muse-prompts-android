@@ -37,8 +37,13 @@ jobs:
           cd extracted/muse-video-prompts-main
           gradle assembleDebug
 
+      - name: Show generated APK
+        run: |
+          find extracted -type f -name "*.apk"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: muse-prompts-apk
-          path: extracted/muse-video-prompts-main/app/build/outputs/apk/debug/app-debug.apk
+          path: extracted/**/*.apk
+          if-no-files-found: error
